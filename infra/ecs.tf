@@ -75,11 +75,26 @@ resource "aws_ecs_task_definition" "backend" {
         }
       ]
       secrets = [
-        # TODO: Tambahkan injeksi DB_HOST dari aws_ssm_parameter.db_host.arn
-        # TODO: Tambahkan injeksi DB_PORT dari aws_ssm_parameter.db_port.arn
-        # TODO: Tambahkan injeksi DB_NAME dari aws_ssm_parameter.db_name.arn
-        # TODO: Tambahkan injeksi DB_USER dari aws_ssm_parameter.db_user.arn
-        # TODO: Tambahkan injeksi DB_PASSWORD dari aws_ssm_parameter.db_password.arn
+        {
+          name      = "DB_HOST"
+          valueFrom = aws_ssm_parameter.db_host.arn
+        },
+        {
+          name      = "DB_PORT"
+          valueFrom = aws_ssm_parameter.db_port.arn
+        },
+        {
+          name      = "DB_NAME"
+          valueFrom = aws_ssm_parameter.db_name.arn
+        },
+        {
+          name      = "DB_USER"
+          valueFrom = aws_ssm_parameter.db_user.arn
+        },
+        {
+          name      = "DB_PASSWORD"
+          valueFrom = aws_ssm_parameter.db_password.arn
+        },
         {
           name      = "PHOTO_BUCKET"
           valueFrom = aws_ssm_parameter.s3_bucket.arn

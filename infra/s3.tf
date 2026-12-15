@@ -38,12 +38,33 @@ resource "aws_s3_bucket_versioning" "photod" {
   }
 }
 
-resource "aws_s3_bucket_server_side_encryption_configuration" "example" {
+resource "aws_s3_bucket_server_side_encryption_configuration" "photos" {
   bucket = local.photos_bucket_name
   rule {
     apply_server_side_encryption_by_default {
       sse_algorithm = "AES256"
     }
 
+  }
+}
+
+resource "aws_s3_bucket_lifecycle_configuration" "photos" {
+  bucket = local.photos_bucket_name
+
+  rule {
+    id = "Basic S3"
+
+    filter {}
+
+    status = "Enabled"
+
+    transition {
+      days          = 30
+      storage_class = "STANDARD_IA"
+    }
+
+    expiration {
+      days = 365
+    }
   }
 }
