@@ -124,16 +124,14 @@ jobs:
           aws s3api head-bucket --bucket "$PHOTOS_BUCKET" 2>/dev/null || \
             aws s3api create-bucket --bucket "$PHOTOS_BUCKET" --region "${{ secrets.AWS_REGION }}"
 
+
       - name: Terraform Init and Apply
         working-directory: infra
         run: |
           terraform init -reconfigure -input=false \
             -backend-config="bucket=${{ secrets.TF_STATE_BUCKET }}" \
             -backend-config="key=jalanhalus/terraform.tfstate" \
-            -backend-config="region=aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}"
-          aws-secret-access-key: "${{ secrets.AWS_SECRET_ACCESS_KEY_ID }}"
-          aws-session-token: "${{ secrets.AWS_SESSION_TOKEN }}"
-          aws-region: "${{ secrets.AWS_REGION }}" \
+            -backend-config="region=${{ secrets.AWS_REGION }}" \
             -backend-config="encrypt=true"
           terraform apply -auto-approve -input=false \
             -var="aws_region=${{ secrets.AWS_REGION }}" \
