@@ -180,18 +180,3 @@ jobs:
             -var="student_name=${{ secrets.STUDENT_NAME}}" \
             -var="db_password=${{ secrets.DB_PASSWORD}}"
 
-      - name: Login to Amazon ECR
-        id: login-ecr
-        uses: aws-actions/amazon-ecr-login@v2
-
-      - name: Build and push Frontend image
-        env:
-              exit 0
-            fi
-            sleep 10
-          done
-          echo "Smoke test gagal setelah 5 percobaan."
-          exit 1
-          ALB_DNS=$(aws elbv2 describe-load-balancers \
-            --names jalanhalus-alb \
-            --query 'LoadBalancers[0].DNSName' \
