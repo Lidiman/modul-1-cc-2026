@@ -40,7 +40,7 @@ resource "aws_ssm_parameter" "aws_region" {
 resource "aws_ssm_parameter" "s3_bucket" {
   name      = "/${var.project_prefix}/s3-bucket"
   type      = "String"
-  value     = var.s3_bucket
+  value     = "${var.project_prefix}-photos-${var.student_name}-${data.aws_caller_identity.current.account_id}"
   overwrite = true
 }
 
