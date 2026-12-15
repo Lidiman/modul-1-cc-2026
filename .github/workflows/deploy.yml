@@ -130,7 +130,7 @@ jobs:
           terraform init -reconfigure -input=false \
             -backend-config="bucket=${{ secrets.TF_STATE_BUCKET }}" \
             -backend-config="key=jalanhalus/terraform.tfstate" \
-            -backend-config="region=aws-access-key-id: "${{ secrets.AWS_ACCESS_KEY_ID }}"
+            -backend-config="region=aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}"
           aws-secret-access-key: "${{ secrets.AWS_SECRET_ACCESS_KEY_ID }}"
           aws-session-token: "${{ secrets.AWS_SESSION_TOKEN }}"
           aws-region: "${{ secrets.AWS_REGION }}" \
