@@ -67,7 +67,7 @@ resource "aws_appautoscaling_policy" "ecs_policy" {
 # - dimensions          = { LoadBalancer = aws_lb.main.arn_suffix }
 # - tags                = { Name = "${var.project_prefix}-alb-5xx-alarm" }
 
-resource "aws_cloudwatch_metric_alarm" "foobar" {
+resource "aws_cloudwatch_metric_alarm" "alb_5xx" {
   alarm_name          = "${var.project_prefix}-alb-5xx-alarm"
   namespace           = "AWS/ApplicationELB"
   metric_name         = "HTTPCode_Target_5XX_Count"

@@ -43,7 +43,7 @@ resource "aws_lb_target_group" "backend" {
 
   health_check {
     enabled           = true
-    path              = "/"
+    path              = "/api/health"
     port              = "traffic-port"
     protocol          = "HTTP"
     matcher           = "200"
