@@ -112,7 +112,7 @@ jobs:
           aws-region: "${{ secrets.AWS_REGION }}"
 
       - name: Setup Terraform
-        uses: hashicorp/setup-terraform@v3https://github.com/lksccsda/modul-1-cc-2026
+        uses: hashicorp/setup-terraform@v3
         with:
           terraform_version: "1.9.8"
           terraform_wrapper: false
