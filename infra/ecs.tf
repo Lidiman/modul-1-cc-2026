@@ -96,7 +96,7 @@ resource "aws_ecs_task_definition" "backend" {
           valueFrom = aws_ssm_parameter.db_password.arn
         },
         {
-          name      = "PHOTO_BUCKET"
+          name      = "S3_BUCKET"
           valueFrom = aws_ssm_parameter.s3_bucket.arn
         },
         {

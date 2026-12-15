@@ -84,5 +84,5 @@ resource "aws_lb_listener_rule" "api" {
   }
 }
 
-# TODO: Tambahkan resource "aws_lb_listener_rule" "api" pada aws_lb_listener.http.arn
-# dengan priority = 10, kondisi path_pattern ["/api/*"], dan action forward ke aws_lb_target_group.backend.arn.
+# TODO: Tambahkan resource "aws_lb_listener_rule" "api" pada aws_lb_listener.http.arn \
+# dengan priority = 10, kondisi path_pattern ["/api/*"], dan action forward ke aws_lb_target_group.backend.arn. \

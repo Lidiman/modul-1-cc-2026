@@ -28,7 +28,7 @@ resource "aws_ssm_parameter" "db_user" {
 
 # TODO: Tambahkan resource "aws_ssm_parameter" "db_password" (Password kira-kira menggunakan tipe SecureString atau String?) /
 
-# TODO: Tambahkan resource "aws_ssm_parameter" "s3_bucket" ?
+# TODO: Tambahkan resource "aws_ssm_parameter" "s3_bucket" /
 
 resource "aws_ssm_parameter" "aws_region" {
   name      = "/${var.project_prefix}/aws-region"
