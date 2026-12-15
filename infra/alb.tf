@@ -42,15 +42,14 @@ resource "aws_lb_target_group" "backend" {
   vpc_id      = aws_vpc.main.id
 
   health_check {
-    enabled             = true
-    path                = "/health"
-    port                = "traffic-port"
-    protocol            = "HTTP"
-    matcher             = "200"
-    interval            = 30
-    timeout             = 5
-    healthy_threshold   = 2
-    unhealthy_threshold = 3
+    enabled           = true
+    path              = "/"
+    port              = "traffic-port"
+    protocol          = "HTTP"
+    matcher           = "200"
+    interval          = 30
+    timeout           = 5
+    healthy_threshold = 3
   }
 
   tags = {
@@ -66,6 +65,22 @@ resource "aws_lb_listener" "http" {
   default_action {
     type             = "forward"
     target_group_arn = aws_lb_target_group.frontend.arn
+  }
+}
+
+resource "aws_lb_listener_rule" "api" {
+  listener_arn = aws_lb_listener.http.arn
+  priority     = 10
+
+  action {
+    type             = "forward"
+    target_group_arn = aws_lb_target_group.backend.arn
+  }
+
+  condition {
+    path_pattern {
+      values = ["/api/*"]
+    }
   }
 }
 

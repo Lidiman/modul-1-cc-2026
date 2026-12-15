@@ -30,9 +30,30 @@ resource "aws_subnet" "public_1b" {
   }
 }
 
+resource "aws_subnet" "private_1a" {
+  vpc_id                  = aws_vpc.main.id
+  cidr_block              = "10.50.11.0/24"
+  availability_zone       = "${var.aws_region}a"
+  map_public_ip_on_launch = false
+
+  tags = {
+    Name = "${var.project_prefix}-private-subnet-1a"
+  }
+}
+
+resource "aws_subnet" "private_1b" {
+  vpc_id                  = aws_vpc.main.id
+  cidr_block              = "10.50.12.0/24"
+  availability_zone       = "${var.aws_region}b"
+  map_public_ip_on_launch = true
+
+  tags = {
+    Name = "${var.project_prefix}-private-subnet-1b"
+  }
+}
 # TODO: Buat dua private subnet:
-# 1. resource "aws_subnet" "private_1a" (CIDR 10.50.11.0/24, AZ us-east-1a, map_public_ip_on_launch = false, tag Name = jalanhalus-private-subnet-1a)
-# 2. resource "aws_subnet" "private_1b" (CIDR 10.50.12.0/24, AZ us-east-1b, map_public_ip_on_launch = false, tag Name = jalanhalus-private-subnet-1b)
+# 1. resource "aws_subnet" "private_1a" (CIDR 10.50.11.0/24, AZ us-east-1a, map_public_ip_on_launch = false, tag Name = jalanhalus-private-subnet-1a) /
+# 2. resource "aws_subnet" "private_1b" (CIDR 10.50.12.0/24, AZ us-east-1b, map_public_ip_on_launch = false, tag Name = jalanhalus-private-subnet-1b) /
 
 resource "aws_internet_gateway" "main" {
   vpc_id = aws_vpc.main.id
@@ -42,8 +63,28 @@ resource "aws_internet_gateway" "main" {
   }
 }
 
-# TODO: Buat Elastic IP (aws_eip.nat) dan NAT Gateway (aws_nat_gateway.main)
-# Letakkan NAT Gateway di aws_subnet.public_1a.id dengan tag Name = jalanhalus-nat-gw.
+resource "aws_eip" "jalanhalus_eip" {
+  domain = "vpc"
+
+  tags = {
+    Name = "${var.project_prefix}-eip"
+  }
+}
+
+resource "aws_nat_gateway" "jalanhalus_nat_gw" {
+  allocation_id = aws_eip.jalanhalus_eip.id
+  subnet_id     = aws_subnet.public_1a.id
+
+  tags = {
+    Name = "jalanhalus-nat-gw"
+  }
+
+  depends_on = [aws_internet_gateway.main]
+}
+
+
+# TODO: Buat Elastic IP (aws_eip.nat) dan NAT Gateway (aws_nat_gateway.main) \
+# Letakkan NAT Gateway di aws_subnet.public_1a.id dengan tag Name = jalanhalus-nat-gw. \
 
 resource "aws_route_table" "public" {
   vpc_id = aws_vpc.main.id
@@ -66,6 +107,30 @@ resource "aws_route_table_association" "public_1a" {
 resource "aws_route_table_association" "public_1b" {
   subnet_id      = aws_subnet.public_1b.id
   route_table_id = aws_route_table.public.id
+}
+
+
+resource "aws_route_table" "private" {
+  vpc_id = aws_vpc.main.id
+
+  route {
+    cidr_block = "0.0.0.0/0"
+    gateway_id = aws_nat_gateway.jalanhalus_nat_gw.id
+  }
+
+  tags = {
+    Name = "${var.project_prefix}-private-rt"
+  }
+}
+
+resource "aws_route_table_association" "private_1a" {
+  subnet_id      = aws_subnet.private_1a.id
+  route_table_id = aws_route_table.private.id
+}
+
+resource "aws_route_table_association" "private_1b" {
+  subnet_id      = aws_subnet.public_1b.id
+  route_table_id = aws_route_table.private.id
 }
 
 # TODO: Buat Private Route Table dan asosiasinya mengikuti pola public route table di atas:

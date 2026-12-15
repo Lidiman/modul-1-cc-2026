@@ -26,13 +26,27 @@ resource "aws_ssm_parameter" "db_user" {
   overwrite = true
 }
 
-# TODO: Tambahkan resource "aws_ssm_parameter" "db_password" (Password kira-kira menggunakan tipe SecureString atau String?)
+# TODO: Tambahkan resource "aws_ssm_parameter" "db_password" (Password kira-kira menggunakan tipe SecureString atau String?) /
 
-# TODO: Tambahkan resource "aws_ssm_parameter" "s3_bucket"
+# TODO: Tambahkan resource "aws_ssm_parameter" "s3_bucket" ?
 
 resource "aws_ssm_parameter" "aws_region" {
   name      = "/${var.project_prefix}/aws-region"
   type      = "String"
   value     = var.aws_region
   overwrite = true
+}
+
+resource "aws_ssm_parameter" "s3_bucket" {
+  name      = "/${var.project_prefix}/s3-bucket"
+  type      = "String"
+  value     = var.s3_bucket
+  overwrite = true
+}
+
+resource "aws_ssm_parameter" "db_password" {
+  name        = "/${var.project_prefix}/db-password"
+  description = "The parameter description"
+  type        = "SecureString"
+  value       = var.db_password
 }

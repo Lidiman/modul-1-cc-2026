@@ -10,7 +10,9 @@ terraform {
 }
 
 provider "aws" {
-  region = var.aws_region
+  region                   = var.aws_region
+  shared_config_files      = ["~/.aws/conf"]
+  shared_credentials_files = ["~/.aws/creds"]
 
   default_tags {
     tags = {

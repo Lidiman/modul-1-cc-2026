@@ -20,10 +20,17 @@ variable "student_name" {
   }
 }
 
+variable "s3_bucket" {
+  description = "s3 bucket"
+  type        = string
+}
+
 variable "db_password" {
   description = "Password master untuk database RDS PostgreSQL"
   type        = string
   sensitive   = true
+
+
 
   validation {
     condition     = length(var.db_password) >= 8
