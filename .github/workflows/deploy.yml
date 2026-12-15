@@ -191,7 +191,3 @@ jobs:
           done
           echo "Smoke test gagal setelah 5 percobaan."
           exit 1
-
-
-
-
