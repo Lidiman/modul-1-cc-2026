@@ -23,6 +23,7 @@ variable "student_name" {
 variable "s3_bucket" {
   description = "s3 bucket"
   type        = string
+  default = "${var.project_prefix}-photos-${var.student_name}-${data.aws_caller_identity.current.account_id}"
 }
 
 variable "db_password" {
